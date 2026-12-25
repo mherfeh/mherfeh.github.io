@@ -69,6 +69,20 @@
 		var	delay = 325,
 			locked = false;
 
+		// Focus management: header and articles are hidden with display: none, which
+		// drops keyboard focus back to <body> unless we move it ourselves.
+			var focusArticle = function($article) {
+				var heading = $article.find('h2').first().attr('tabindex', '-1')[0];
+				if (heading)
+					heading.focus({ preventScroll: true });
+			};
+
+			var focusNavLink = function($article) {
+				var link = $nav.find('a[href="#' + $article.attr('id') + '"]')[0];
+				if (link)
+					link.focus({ preventScroll: true });
+			};
+
 		// Methods.
 			$main._show = function(id, initial) {
 
@@ -102,6 +116,7 @@
 
 							// Activate article.
 								$article.addClass('active');
+								focusArticle($article);
 
 							// Unlock.
 								locked = false;
@@ -139,6 +154,7 @@
 									setTimeout(function() {
 
 										$article.addClass('active');
+										focusArticle($article);
 
 										// Window stuff.
 											$window
@@ -178,6 +194,7 @@
 									setTimeout(function() {
 
 										$article.addClass('active');
+										focusArticle($article);
 
 										// Window stuff.
 											$window
@@ -231,6 +248,7 @@
 
 							// Unmark as visible.
 								$body.removeClass('is-article-visible');
+								focusNavLink($article);
 
 							// Unlock.
 								locked = false;
@@ -268,6 +286,7 @@
 							setTimeout(function() {
 
 								$body.removeClass('is-article-visible');
+								focusNavLink($article);
 
 								// Window stuff.
 									$window
@@ -292,7 +311,7 @@
 				var $this = $(this);
 
 				// Close.
-					$('<div class="close">Close</div>')
+					$('<button type="button" class="close">Close</button>')
 						.appendTo($this)
 						.on('click', function() {
 							location.hash = '';
