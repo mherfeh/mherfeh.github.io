@@ -40,3 +40,17 @@
 			}
 
 	}
+/* Focus */
+
+	a:focus-visible, button:focus-visible, .button:focus-visible, #main article .close:focus-visible {
+		outline: solid 2px _palette(border);
+		outline-offset: 3px;
+	}
+
+	#main article .close:focus-visible {
+		outline-offset: -4px;
+	}
+
+	#main article h2[tabindex="-1"]:focus {
+		outline: 0;
+	}
